@@ -1,0 +1,19 @@
+Prime Out prototype bootstrap
+
+Fastest setup:
+
+1. Create an empty GameObject named Game.
+2. Add PrimeRunState.
+3. Add PrimeRunRuntimeUI on the same object.
+4. Press Play.
+
+Fallback debug setup:
+
+1. Add PrimeRunImmediateDebugUI on the same object.
+2. Press Play.
+
+Optional TMP setup:
+
+1. Create a ScriptableObject from Create > Prime Out > Run Config.
+2. Add PrimeRunState to an empty GameObject and assign the config.
+3. Build bespoke scene UI once the loop feels right.
