@@ -307,7 +307,7 @@ namespace PrimeOut.UI
             actionLayout.childForceExpandHeight = true;
             actionLayout.childForceExpandWidth = true;
 
-            Text actionHint = CreateText(actionPanel, "Tap composite cards to focus. Tap prime cards again to collect.", 22, FontStyle.Normal);
+            Text actionHint = CreateText(actionPanel, "Tap composite cards to focus. Tap prime cards to collect.", 22, FontStyle.Normal);
             actionHint.alignment = TextAnchor.MiddleLeft;
             LayoutElement hintLayout = actionHint.gameObject.AddComponent<LayoutElement>();
             hintLayout.flexibleWidth = 1f;
@@ -646,133 +646,17 @@ namespace PrimeOut.UI
             List<int> factors = PrimeFactorizer.Factorize(target.CurrentValue);
             if (target.IsPrime)
             {
-                recipe.primeCore = BuildPrimeDefinition(target.CurrentValue);
+                recipe.primeCore = PrimeVisualResolver.BuildPrimeDefinition(target.CurrentValue);
             }
             else
             {
                 foreach (int factor in factors)
                 {
-                    recipe.factors.Add(BuildPrimeDefinition(factor));
+                    recipe.factors.Add(PrimeVisualResolver.BuildPrimeDefinition(factor));
                 }
             }
 
             return recipe;
-        }
-
-        private PrimeVisualDefinition BuildPrimeDefinition(int primeValue)
-        {
-            return new PrimeVisualDefinition
-            {
-                primeValue = primeValue,
-                shapeFamily = ResolveShapeFamily(primeValue),
-                rarityTier = ResolveRarity(primeValue),
-                primaryColor = ResolvePrimaryColor(primeValue),
-                secondaryColor = ResolveSecondaryColor(primeValue),
-                baseScale = ResolveScale(primeValue),
-                glowStrength = ResolveGlow(primeValue)
-            };
-        }
-
-        private PrimeShapeFamily ResolveShapeFamily(int primeValue)
-        {
-            if (primeValue <= 5)
-            {
-                return PrimeShapeFamily.Soft;
-            }
-
-            if (primeValue <= 13)
-            {
-                return PrimeShapeFamily.Prism;
-            }
-
-            if (primeValue <= 23)
-            {
-                return PrimeShapeFamily.Star;
-            }
-
-            return PrimeShapeFamily.Ancient;
-        }
-
-        private PrimeRarityTier ResolveRarity(int primeValue)
-        {
-            if (primeValue <= 7)
-            {
-                return PrimeRarityTier.Common;
-            }
-
-            if (primeValue <= 19)
-            {
-                return PrimeRarityTier.Uncommon;
-            }
-
-            if (primeValue <= 43)
-            {
-                return PrimeRarityTier.Rare;
-            }
-
-            return PrimeRarityTier.Epic;
-        }
-
-        private Color ResolvePrimaryColor(int primeValue)
-        {
-            return primeValue switch
-            {
-                2 => new Color(0.95f, 0.45f, 0.43f, 1f),
-                3 => new Color(0.96f, 0.66f, 0.36f, 1f),
-                5 => new Color(0.98f, 0.84f, 0.45f, 1f),
-                7 => new Color(0.54f, 0.81f, 0.67f, 1f),
-                11 => new Color(0.42f, 0.72f, 0.74f, 1f),
-                13 => new Color(0.57f, 0.61f, 0.88f, 1f),
-                17 => new Color(0.78f, 0.56f, 0.89f, 1f),
-                19 => new Color(0.87f, 0.49f, 0.76f, 1f),
-                _ => new Color(0.82f, 0.77f, 0.94f, 1f)
-            };
-        }
-
-        private Color ResolveSecondaryColor(int primeValue)
-        {
-            Color primary = ResolvePrimaryColor(primeValue);
-            return Color.Lerp(primary, new Color(0.99f, 0.95f, 0.88f, 1f), 0.38f);
-        }
-
-        private float ResolveScale(int primeValue)
-        {
-            if (primeValue <= 7)
-            {
-                return 0.92f;
-            }
-
-            if (primeValue <= 19)
-            {
-                return 1f;
-            }
-
-            if (primeValue <= 43)
-            {
-                return 1.08f;
-            }
-
-            return 1.16f;
-        }
-
-        private float ResolveGlow(int primeValue)
-        {
-            if (primeValue <= 7)
-            {
-                return 0.28f;
-            }
-
-            if (primeValue <= 19)
-            {
-                return 0.38f;
-            }
-
-            if (primeValue <= 43)
-            {
-                return 0.48f;
-            }
-
-            return 0.62f;
         }
     }
 }
